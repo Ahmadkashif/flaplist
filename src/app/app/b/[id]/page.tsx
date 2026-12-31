@@ -5,6 +5,7 @@ import { Lines } from "@/client/lines";
 import { countries, placeName } from "@/engine/rules";
 import { showMoney, showWeight } from "@/engine/weight";
 import { closed, nameOf, openParcel, type PaperRow, type ParcelRow } from "@/product/book";
+import { askOwner, canDelete } from "@/product/finished";
 import { lineViews, removedOf, standing } from "@/product/look";
 import { Origins } from "@/product/origins";
 import { paperName } from "@/product/papers";
@@ -53,7 +54,9 @@ export default async function Page({ params }: PageProps<"/app/b/[id]">) {
         <details className="more"><summary>Weight, size and service</summary><BoxForm id={row.id} countries={Object.values(countries).map((c) => ({ id: c.id, name: c.name }))} box={{ country: row.country, lang: row.lang, kind: row.kind, service: row.service, weight: row.box_grams ? showWeight(row.box_grams) : "", size: row.size, if_undelivered: row.if_undelivered, note: row.note }} /></details></section>}
       {shut && <section className="under"><h2>Who</h2><p>From {nameOf(o.sender)}, {o.sender.address1}, {o.sender.city} {o.sender.state}. To {nameOf(o.receiver)}, {o.receiver.address1}, {o.receiver.city}, {o.country.name}.</p>
         {row.status !== "sent" && <Act path={path} method="PATCH" body={{ status: "sent" }}>Take back what happened</Act>}{row.status === "sent" && <Act path={path} method="PATCH" body={{ status: "ready" }}>{"It wasn't sent yet"}</Act>}</section>}
-      <p className="danger"><Do path={path} method="DELETE" then="/app" confirm={`Delete box ${row.number} and its papers?`}>Delete this box</Do></p>
+      {canDelete(ws, row)
+        ? <p className="danger"><Do path={path} method="DELETE" then="/app" confirm={`Delete box ${row.number} and its papers?`}>Delete this box</Do></p>
+        : <p className="quiet">This box was sent. {askOwner(ws)}</p>}
     </>
   );
 }

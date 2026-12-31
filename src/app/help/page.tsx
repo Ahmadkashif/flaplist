@@ -20,6 +20,7 @@ export default function Page() {
         <section id="family"><h2>What does the family see on their phone?</h2><p>Only the list, in their language. They can add things, answer questions and take things out. They don&apos;t see names, addresses, codes or your notes. Switch the link off whenever you like. It closes by itself when you mark the box ready.</p></section>
         <section id="early"><h2>I marked a box ready too early</h2><p>Change anything and it opens again.</p></section>
         <section id="back"><h2>The box came back</h2><p>Open it, choose &quot;It came back&quot;, and write what customs said and over which thing. The next box with that thing for that country will show it.</p></section>
+        <section id="owner"><h2>Why can&apos;t I delete this box?</h2><p>It was sent, so only an owner can delete the box or its papers. That stays so if you mark it as not sent. The Workspace page shows who the owners are. An owner can make a second person an owner there, for days away.</p></section>
         <section id="courier"><h2>Can I use it for a courier?</h2><p>Print the courier invoice. We check postal rules only, so ask the courier what they refuse.</p></section>
       </div>
       <p>Something else? <Link href="/contact">Write to us</Link>.</p>
