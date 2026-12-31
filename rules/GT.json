@@ -1,0 +1,119 @@
+{
+ "id": "GT",
+ "name": "Guatemala",
+ "checked": "2026-12-31",
+ "source": "https://pe.usps.com/text/imm/fh_018.htm",
+ "flag": "Guatemala",
+ "maxLb": 44,
+ "contact": {
+  "quote": "Include addressee’s telephone number or email address. This will help prevent items from being returned to their country of origin.",
+  "say": {
+   "en": "Add the receiver's phone or email. Boxes to Guatemala without one come back.",
+   "es": "Agregue el teléfono o correo de quien recibe. Sin eso, la caja puede regresar.",
+   "tl": "Ilagay ang telepono o email ng tatanggap. Maaaring ibalik ang kahon kung wala."
+  }
+ },
+ "notes": [],
+ "rules": [
+  {
+   "id": "gt-valuables",
+   "level": "stop",
+   "quote": "Coins; banknotes; currency notes; securities payable to bearer; traveler’s checks; manufactured and unmanufactured platinum, gold, and silver; precious stones; jewels; and other valuable articles.",
+   "say": {
+    "en": "Cash, gold, silver and precious stones can't go to this country.",
+    "es": "El efectivo, el oro, la plata y las piedras preciosas no pueden ir a este país.",
+    "tl": "Bawal sa bansang ito ang pera, ginto, pilak at mamahaling bato."
+   },
+   "tags": [
+    "cash",
+    "gold-silver"
+   ]
+  },
+  {
+   "id": "gt-costume",
+   "level": "ask",
+   "quote": "Inexpensive jewelry is accepted to countries that prohibit jewelry, but only at the sender’s risk.",
+   "say": {
+    "en": "Costume jewelry is accepted, but this country's list bans jewelry, so it goes at the sender's risk. Tell the sender.",
+    "es": "La bisutería se acepta, pero la lista de este país prohíbe joyas, así que va por cuenta y riesgo de quien manda. Avísele.",
+    "tl": "Tinatanggap ang fancy na alahas, pero bawal ang alahas sa listahan ng bansang ito, kaya panganib ng nagpadala. Sabihin sa kanya."
+   },
+   "tags": [
+    "jewelry"
+   ],
+   "unless": [
+    "gold-silver"
+   ],
+   "source": "https://pe.usps.com/text/imm/immc1_013.htm"
+  },
+  {
+   "id": "gt-arms",
+   "level": "stop",
+   "quote": "Arms in general, except certain arms for hunting; military supplies of all kinds.",
+   "say": {
+    "en": "Weapons can't go to Guatemala.",
+    "es": "Las armas no pueden ir a Guatemala.",
+    "tl": "Bawal sa Guatemala ang sandata."
+   },
+   "tags": [
+    "weapon"
+   ],
+   "unless": [
+    "knife"
+   ]
+  },
+  {
+   "id": "gt-bottles",
+   "level": "stop",
+   "quote": "Feeding bottles and feeding bottles with glass tubes.",
+   "say": {
+    "en": "Baby bottles can't go to Guatemala.",
+    "es": "Los biberones no pueden ir a Guatemala.",
+    "tl": "Bawal sa Guatemala ang bote ng sanggol."
+   },
+   "tags": [
+    "baby-bottle"
+   ]
+  },
+  {
+   "id": "gt-gardenia",
+   "level": "ask",
+   "quote": "Gardenia plants and seeds.",
+   "say": {
+    "en": "Gardenia plants and seeds are banned. Check what plant this is.",
+    "es": "Las plantas y semillas de gardenia están prohibidas. Revise qué planta es.",
+    "tl": "Bawal ang halaman at binhi ng gardenia. Alamin kung anong halaman ito."
+   },
+   "tags": [
+    "plant",
+    "seeds"
+   ]
+  },
+  {
+   "id": "gt-whistles",
+   "level": "ask",
+   "quote": "Police whistles.",
+   "say": {
+    "en": "Police whistles are banned. A toy or sports whistle is not named, so check which it is.",
+    "es": "Los silbatos de policía están prohibidos. La lista no nombra los de juguete o deporte; revise cuál es.",
+    "tl": "Bawal ang pito ng pulis. Hindi nabanggit ang laruan o pang-sports na pito, kaya tingnan kung alin ito."
+   },
+   "tags": [
+    "whistle"
+   ]
+  },
+  {
+   "id": "gt-powder",
+   "level": "ask",
+   "quote": "Powder of all kinds.",
+   "say": {
+    "en": "The list bans powder of all kinds. It does not say if packaged food or soap powder counts. Ask the post office, or leave it out.",
+    "es": "La lista prohíbe polvos de todo tipo. No dice si cuenta la comida o el jabón en polvo. Pregunte en el correo o no lo mande.",
+    "tl": "Bawal ang lahat ng uri ng pulbos. Hindi sinabi kung kasama ang pagkain o sabong pulbos. Magtanong sa post office, o huwag isama."
+   },
+   "tags": [
+    "powder"
+   ]
+  }
+ ]
+}

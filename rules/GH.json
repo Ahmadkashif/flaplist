@@ -1,0 +1,101 @@
+{
+ "id": "GH",
+ "name": "Ghana",
+ "checked": "2026-12-31",
+ "source": "https://pe.usps.com/text/imm/fh_012.htm",
+ "flag": "Ghana",
+ "maxLb": 66,
+ "contact": {
+  "quote": "Display the addressee’s landline and mobile telephone numbers, and digital address and email address, if available, on the address label or customs form",
+  "say": {
+   "en": "Add the receiver's phone numbers, and their Ghana digital address and email if they have them.",
+   "es": "Agregue los teléfonos de quien recibe, y su dirección digital de Ghana y correo si los tiene.",
+   "tl": "Ilagay ang mga telepono ng tatanggap, at ang digital address sa Ghana at email kung mayroon."
+  }
+ },
+ "notes": [],
+ "rules": [
+  {
+   "id": "gh-cash",
+   "level": "stop",
+   "quote": "Currency: banknotes, treasury notes, currency notes, coins, and other valuable articles.",
+   "say": {
+    "en": "Cash can't go to Ghana.",
+    "es": "El efectivo no puede ir a Ghana.",
+    "tl": "Bawal sa Ghana ang pera."
+   },
+   "tags": [
+    "cash"
+   ]
+  },
+  {
+   "id": "gh-arms",
+   "level": "stop",
+   "quote": "Arms and ammunition.",
+   "say": {
+    "en": "Weapons and ammunition can't go to Ghana.",
+    "es": "Las armas y municiones no pueden ir a Ghana.",
+    "tl": "Bawal sa Ghana ang sandata at bala."
+   },
+   "tags": [
+    "weapon"
+   ],
+   "unless": [
+    "knife"
+   ]
+  },
+  {
+   "id": "gh-knife",
+   "level": "ask",
+   "quote": "Offensive weapons.",
+   "say": {
+    "en": "Offensive weapons are banned. A kitchen knife is not named. Look at the knife.",
+    "es": "Las armas ofensivas están prohibidas. La lista no nombra los cuchillos de cocina. Mire el cuchillo.",
+    "tl": "Bawal ang sandatang pananakit. Hindi nabanggit ang kutsilyong pangkusina. Tingnan ang kutsilyo."
+   },
+   "tags": [
+    "knife"
+   ]
+  },
+  {
+   "id": "gh-meat",
+   "level": "ask",
+   "quote": "Fish and meat products that are not properly processed.",
+   "say": {
+    "en": "Fish and meat must be properly processed. Factory cans are fine. Home-dried or home-cooked is not.",
+    "es": "El pescado y la carne deben estar bien procesados. Las latas de fábrica sí. Lo seco o cocinado en casa no.",
+    "tl": "Dapat maayos ang pagkaproseso ng isda at karne. Puwede ang de-lata. Hindi ang pinatuyo o niluto sa bahay."
+   },
+   "tags": [
+    "meat",
+    "fish"
+   ]
+  },
+  {
+   "id": "gh-liquids",
+   "level": "ask",
+   "quote": "Liquids that are not properly packaged.",
+   "say": {
+    "en": "Liquids must be sealed so they can't leak. Bag each bottle and tape the cap.",
+    "es": "Los líquidos deben ir sellados para no derramarse. Ponga cada botella en una bolsa y selle la tapa.",
+    "tl": "Dapat selyado ang likido para hindi tumagas. Ibalot ang bawat bote at i-tape ang takip."
+   },
+   "tags": [
+    "liquid"
+   ]
+  },
+  {
+   "id": "gh-gold",
+   "level": "need",
+   "quote": "Manufactured and unmanufactured platinum, gold, and silver; precious stones; and jewelry may only be sent in insured Priority Mail International parcels.",
+   "say": {
+    "en": "Gold, silver and jewelry must go in an insured Priority Mail International parcel.",
+    "es": "El oro, la plata y las joyas deben ir en un paquete asegurado de Priority Mail International.",
+    "tl": "Ang ginto, pilak at alahas ay dapat nasa insured na Priority Mail International."
+   },
+   "tags": [
+    "gold-silver"
+   ]
+  }
+ ]
+}

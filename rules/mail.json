@@ -1,0 +1,300 @@
+{
+ "id": "mail",
+ "name": "US mail, any country",
+ "checked": "2026-12-31",
+ "source": "https://pe.usps.com/text/imm/immc1_015.htm",
+ "rules": [
+  {
+   "id": "mail-loose-battery",
+   "level": "stop",
+   "quote": "New lithium batteries packed with or sent separately from equipment.",
+   "say": {
+    "en": "A lithium battery that is not inside a device can't go by mail. That includes power banks.",
+    "es": "Una batería de litio que no está dentro de un aparato no puede ir por correo. Tampoco los cargadores portátiles.",
+    "tl": "Hindi puwedeng ipadala ang lithium na baterya na wala sa loob ng gamit. Kasama ang power bank."
+   },
+   "tags": [
+    "loose-lithium"
+   ],
+   "source": "https://pe.usps.com/text/imm/immc1_014.htm"
+  },
+  {
+   "id": "mail-used-device",
+   "level": "stop",
+   "quote": "Used, damaged, or defective electronic devices (excluding devices that are new in original packaging, and manufacturer-certified new or refurbished devices) containing or packaged with lithium batteries.",
+   "say": {
+    "en": "A used phone, tablet or other device with a lithium battery can't go by mail. New in its box, or refurbished with the maker's certificate, can.",
+    "es": "Un celular, tableta u otro aparato usado con batería de litio no puede ir por correo. Nuevo en su caja, o reacondicionado y certificado por el fabricante, sí.",
+    "tl": "Hindi puwedeng ipadala ang gamit nang cellphone, tablet o ibang gamit na may lithium na baterya. Puwede kung bago at nasa kahon, o refurbished na may sertipiko ng gumawa."
+   },
+   "tags": [
+    "lithium"
+   ],
+   "also": [
+    "used"
+   ],
+   "source": "https://pe.usps.com/text/imm/immc1_014.htm"
+  },
+  {
+   "id": "mail-battery-size",
+   "level": "ask",
+   "quote": "The total Wh for each battery must not exceed 100 Wh per battery.",
+   "say": {
+    "en": "Look at the battery. It must be marked, and 100 Wh or less.",
+    "es": "Mire la batería. Debe decir los Wh, y ser de 100 Wh o menos.",
+    "tl": "Tingnan ang baterya. Dapat may marka ng Wh, at 100 Wh o mas mababa."
+   },
+   "goods": [
+    "laptop",
+    "drill",
+    "grinder",
+    "vacuum",
+    "game-console",
+    "speaker"
+   ],
+   "also": [
+    "lithium"
+   ],
+   "source": "https://pe.usps.com/text/imm/immc1_014.htm"
+  },
+  {
+   "id": "mail-flammable",
+   "level": "stop",
+   "quote": "Pyrophoric, flammable, or combustible liquids with a closed cup flash point below 200°F.",
+   "say": {
+    "en": "This can catch fire, so it can't go by mail. That covers perfume, nail polish, liquor and sanitizer.",
+    "es": "Esto se puede encender, así que no puede ir por correo. Incluye perfume, esmalte, licor y gel antibacterial.",
+    "tl": "Madaling magliyab ito kaya bawal sa koreo. Kasama ang pabango, nail polish, alak at sanitizer."
+   },
+   "tags": [
+    "flammable",
+    "alcohol"
+   ],
+   "unless": [
+    "aerosol",
+    "matches",
+    "lighter"
+   ],
+   "source": "https://pe.usps.com/text/imm/immc1_015.htm"
+  },
+  {
+   "id": "mail-aerosol",
+   "level": "stop",
+   "quote": "Compressed gases.",
+   "say": {
+    "en": "Spray cans can't go by mail.",
+    "es": "Las latas de aerosol no pueden ir por correo.",
+    "tl": "Bawal sa koreo ang mga spray na de-lata."
+   },
+   "tags": [
+    "aerosol"
+   ],
+   "source": "https://pe.usps.com/text/imm/immc1_015.htm"
+  },
+  {
+   "id": "mail-matches",
+   "level": "stop",
+   "quote": "Flammable solids, including matches.",
+   "say": {
+    "en": "Matches can't go by mail.",
+    "es": "Los fósforos no pueden ir por correo.",
+    "tl": "Bawal sa koreo ang posporo."
+   },
+   "tags": [
+    "matches"
+   ],
+   "source": "https://pe.usps.com/text/imm/immc1_015.htm"
+  },
+  {
+   "id": "mail-lighter",
+   "level": "stop",
+   "quote": "Flammable materials.",
+   "say": {
+    "en": "Lighters with fuel can't go by mail.",
+    "es": "Los encendedores con gas no pueden ir por correo.",
+    "tl": "Bawal sa koreo ang lighter na may laman."
+   },
+   "tags": [
+    "lighter"
+   ],
+   "source": "https://pe.usps.com/text/imm/immc1_015.htm"
+  },
+  {
+   "id": "mail-corrosive",
+   "level": "stop",
+   "quote": "Corrosives, liquid or solid.",
+   "say": {
+    "en": "Bleach and drain cleaner can't go by mail.",
+    "es": "El cloro y los destapacaños no pueden ir por correo.",
+    "tl": "Bawal sa koreo ang bleach at pangtanggal ng bara."
+   },
+   "tags": [
+    "bleach"
+   ],
+   "source": "https://pe.usps.com/text/imm/immc1_015.htm"
+  },
+  {
+   "id": "mail-glue-mouthwash",
+   "level": "ask",
+   "quote": "Pyrophoric, flammable, or combustible liquids with a closed cup flash point below 200°F.",
+   "say": {
+    "en": "Read the label. If it says flammable, or lists alcohol near the top, it can't go. White school glue and alcohol-free mouthwash are fine.",
+    "es": "Lea la etiqueta. Si dice inflamable, o si el alcohol está entre los primeros ingredientes, no puede ir. El pegamento blanco escolar y el enjuague sin alcohol sí.",
+    "tl": "Basahin ang etiketa. Kung nakasulat ang flammable, o kabilang sa mga unang sangkap ang alcohol, bawal. Puwede ang puting pandikit at mouthwash na walang alcohol."
+   },
+   "goods": [
+    "glue",
+    "mouthwash"
+   ],
+   "source": "https://pe.usps.com/text/imm/immc1_015.htm"
+  },
+  {
+   "id": "mail-tobacco",
+   "level": "stop",
+   "quote": "Cigarettes (including roll-your-own tobacco), smokeless tobacco products, and Electronic Nicotine Delivery Systems as defined in Publication 52, part 471 are nonmailable when sent in outbound or inbound international mail.",
+   "say": {
+    "en": "Cigarettes, chewing tobacco and vapes can't go by mail to any country.",
+    "es": "Los cigarros, el tabaco para mascar y los vapeadores no pueden ir por correo a ningún país.",
+    "tl": "Bawal ipadala sa koreo ang sigarilyo, nginunguyang tabako at vape saanmang bansa."
+   },
+   "tags": [
+    "tobacco",
+    "vape"
+   ],
+   "source": "https://pe.usps.com/text/imm/immc1_015.htm"
+  },
+  {
+   "id": "mail-perishable",
+   "level": "stop",
+   "quote": "Fruits, vegetables, fresh meats, and other articles that easily decompose or that cannot reasonably be expected to reach their destination without spoiling are nonmailable.",
+   "say": {
+    "en": "Food that spoils on the way can't go by mail.",
+    "es": "La comida que se echa a perder en el camino no puede ir por correo.",
+    "tl": "Bawal sa koreo ang pagkaing masisira habang nasa daan."
+   },
+   "tags": [
+    "perishable"
+   ],
+   "unless": [
+    "animal"
+   ],
+   "source": "https://pe.usps.com/text/imm/immc1_017.htm"
+  },
+  {
+   "id": "mail-animal",
+   "level": "stop",
+   "quote": "All live or dead animals are nonmailable, except the following:",
+   "say": {
+    "en": "Animals can't go by mail, apart from a few kinds for science.",
+    "es": "Los animales no pueden ir por correo, salvo unos pocos para la ciencia.",
+    "tl": "Bawal sa koreo ang mga hayop, maliban sa ilang uri para sa agham."
+   },
+   "tags": [
+    "animal"
+   ],
+   "source": "https://pe.usps.com/text/imm/immc1_017.htm"
+  },
+  {
+   "id": "mail-plants",
+   "level": "need",
+   "quote": "Plants, seeds, and plant materials, including fruits and vegetables, are subject to the provisions of Publication 52, chapter 5; Publication 14, Prohibitions and Restrictions on Mailing Animals, Plants, and Related Products; and the quarantine regulations of the country of destination.",
+   "say": {
+    "en": "Plants and seeds need plant health papers from both countries.",
+    "es": "Las plantas y semillas necesitan permisos sanitarios de los dos países.",
+    "tl": "Kailangan ng papeles sa kalusugan ng halaman mula sa dalawang bansa."
+   },
+   "tags": [
+    "plant",
+    "seeds"
+   ],
+   "source": "https://pe.usps.com/text/imm/immc1_017.htm"
+  },
+  {
+   "id": "mail-lottery",
+   "level": "stop",
+   "quote": "Lottery matter.",
+   "say": {
+    "en": "Lottery tickets can't go by mail.",
+    "es": "Los billetes de lotería no pueden ir por correo.",
+    "tl": "Bawal sa koreo ang tiket sa lotto."
+   },
+   "tags": [
+    "lottery"
+   ],
+   "source": "https://pe.usps.com/text/imm/immc1_011.htm"
+  },
+  {
+   "id": "mail-weapon",
+   "level": "need",
+   "quote": "See 540 for U.S. Department of State licensing requirements applicable to the international mailing of arms or implements of war, component parts, and related technical data.",
+   "say": {
+    "en": "Guns, parts and ammunition need a US export licence, and most carriers and countries refuse them.",
+    "es": "Las armas, sus partes y municiones necesitan licencia de exportación, y casi nadie las acepta.",
+    "tl": "Kailangan ng lisensya ng US para sa baril, piyesa at bala, at tinatanggihan ito ng karamihan."
+   },
+   "tags": [
+    "weapon"
+   ],
+   "unless": [
+    "knife"
+   ],
+   "source": "https://pe.usps.com/text/imm/immc1_016.htm"
+  },
+  {
+   "id": "mail-knife",
+   "level": "ask",
+   "quote": "Some knives and sharp instruments (see Publication 52, subchapter 44 and part 633) may be mailed to certain countries under the conditions specified in the Individual Country Listings.",
+   "say": {
+    "en": "Some knives can go and some can't. Switchblades and hidden blades can't. Wrap the blade.",
+    "es": "Algunos cuchillos pueden ir y otros no. Las navajas automáticas y hojas ocultas no. Cubra el filo.",
+    "tl": "May kutsilyong puwede at may hindi. Bawal ang switchblade at nakatagong talim. Balutin ang talim."
+   },
+   "tags": [
+    "knife"
+   ],
+   "source": "https://pe.usps.com/text/imm/immc1_016.htm"
+  },
+  {
+   "id": "mail-cash",
+   "level": "need",
+   "quote": "The following valuable articles may be sent only with the services noted in 134.1:",
+   "say": {
+    "en": "Cash and checks payable to anyone may go only as Priority Mail International, and many countries refuse them.",
+    "es": "El efectivo y los cheques al portador solo pueden ir por Priority Mail International, y muchos países no los aceptan.",
+    "tl": "Ang pera at tsekeng puwedeng i-encash ng kahit sino ay sa Priority Mail International lang, at tinatanggihan ng maraming bansa."
+   },
+   "tags": [
+    "cash"
+   ],
+   "source": "https://pe.usps.com/text/imm/immc1_013.htm"
+  },
+  {
+   "id": "mail-gold",
+   "level": "need",
+   "quote": "Precious stones, jewels, jewelry, watches, and other valuable articles.",
+   "say": {
+    "en": "Real gold, silver and jewelry may go only as Priority Mail International. The small packet and Express can't be used.",
+    "es": "El oro, la plata y las joyas de verdad solo pueden ir por Priority Mail International. No en paquete pequeño ni Express.",
+    "tl": "Ang tunay na ginto, pilak at alahas ay sa Priority Mail International lang. Hindi sa small packet o Express."
+   },
+   "tags": [
+    "gold-silver"
+   ],
+   "source": "https://pe.usps.com/text/imm/immc1_013.htm"
+  },
+  {
+   "id": "mail-copies",
+   "level": "ask",
+   "quote": "Any type of counterfeit or pirated article is prohibited in international mail.",
+   "say": {
+    "en": "Copied discs can't go. Check that these are the originals.",
+    "es": "Los discos copiados no pueden ir. Revise que sean originales.",
+    "tl": "Bawal ang kinopyang disc. Tingnan kung orihinal."
+   },
+   "goods": [
+    "video-games"
+   ],
+   "source": "https://pe.usps.com/text/imm/immc1_015.htm"
+  }
+ ]
+}

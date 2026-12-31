@@ -1,0 +1,163 @@
+{
+ "id": "JM",
+ "name": "Jamaica",
+ "checked": "2026-12-31",
+ "source": "https://pe.usps.com/text/imm/il_009.htm",
+ "flag": "Jamaica",
+ "maxLb": 22,
+ "contact": null,
+ "notes": [
+  {
+   "quote": "Many types of merchandise require authorization to import, which the addressee must obtain from the Trade Administrator at Kingston.",
+   "say": {
+    "en": "Many goods need a permit that the receiver gets from the Trade Administrator in Kingston. The list doesn't say which. Ask the receiver to check.",
+    "es": "Muchos artículos necesitan un permiso que quien recibe pide en Kingston. La lista no dice cuáles. Pídale que lo revise.",
+    "tl": "Maraming gamit ang kailangan ng permit na kukunin ng tatanggap sa Trade Administrator sa Kingston. Hindi sinabi kung alin. Ipatingin sa tatanggap."
+   }
+  }
+ ],
+ "rules": [
+  {
+   "id": "jm-foods",
+   "level": "stop",
+   "quote": "Cocoa; coffee; condensed milk; cornmeal; edible oils; honey and beeswax; paints; and sugar.",
+   "say": {
+    "en": "Cocoa, coffee, condensed milk, cornmeal, cooking oil, honey and sugar can't go to Jamaica by mail.",
+    "es": "El cacao, café, leche condensada, harina de maíz, aceite, miel y azúcar no pueden ir a Jamaica por correo.",
+    "tl": "Bawal sa Jamaica sa koreo ang kakaw, kape, kondensada, cornmeal, mantika, pulot at asukal."
+   },
+   "tags": [
+    "cocoa",
+    "coffee",
+    "condensed-milk",
+    "cornmeal",
+    "oil",
+    "honey",
+    "sugar"
+   ]
+  },
+  {
+   "id": "jm-paint",
+   "level": "stop",
+   "quote": "Cocoa; coffee; condensed milk; cornmeal; edible oils; honey and beeswax; paints; and sugar.",
+   "say": {
+    "en": "Paint can't go to Jamaica.",
+    "es": "La pintura no puede ir a Jamaica.",
+    "tl": "Bawal sa Jamaica ang pintura."
+   },
+   "tags": [
+    "paint"
+   ]
+  },
+  {
+   "id": "jm-chocolate",
+   "level": "ask",
+   "quote": "Cocoa; coffee; condensed milk; cornmeal; edible oils; honey and beeswax; paints; and sugar.",
+   "say": {
+    "en": "Cocoa is banned. The list doesn't say if chocolate candy counts. Ask first.",
+    "es": "El cacao está prohibido. La lista no dice si cuenta el chocolate. Pregunte primero.",
+    "tl": "Bawal ang kakaw. Hindi sinabi kung kasama ang tsokolate. Magtanong muna."
+   },
+   "tags": [
+    "chocolate"
+   ],
+   "unless": [
+    "cocoa"
+   ]
+  },
+  {
+   "id": "jm-beeswax",
+   "level": "ask",
+   "quote": "Cocoa; coffee; condensed milk; cornmeal; edible oils; honey and beeswax; paints; and sugar.",
+   "say": {
+    "en": "Beeswax is banned. Check what the candle is made of.",
+    "es": "La cera de abeja está prohibida. Revise de qué es la vela.",
+    "tl": "Bawal ang beeswax. Tingnan kung saan gawa ang kandila."
+   },
+   "goods": [
+    "candles"
+   ]
+  },
+  {
+   "id": "jm-meat",
+   "level": "stop",
+   "quote": "Meats.",
+   "say": {
+    "en": "Meat can't go to Jamaica, in a can or not.",
+    "es": "La carne no puede ir a Jamaica, ni en lata.",
+    "tl": "Bawal sa Jamaica ang karne, de-lata man o hindi."
+   },
+   "tags": [
+    "meat"
+   ]
+  },
+  {
+   "id": "jm-citrus",
+   "level": "stop",
+   "quote": "Citrus fruits and plants and parts thereof",
+   "say": {
+    "en": "Citrus fruit and plants can't go to Jamaica.",
+    "es": "Los cítricos y sus plantas no pueden ir a Jamaica.",
+    "tl": "Bawal sa Jamaica ang citrus na prutas at halaman."
+   },
+   "tags": [
+    "citrus"
+   ]
+  },
+  {
+   "id": "jm-lighter",
+   "level": "stop",
+   "quote": "Lighters containing butane gas.",
+   "say": {
+    "en": "Butane lighters can't go to Jamaica.",
+    "es": "Los encendedores de butano no pueden ir a Jamaica.",
+    "tl": "Bawal sa Jamaica ang butane lighter."
+   },
+   "tags": [
+    "lighter"
+   ]
+  },
+  {
+   "id": "jm-switchblade",
+   "level": "ask",
+   "quote": "Switchblade knives.",
+   "say": {
+    "en": "Switchblades are banned. Look at how the knife opens.",
+    "es": "Las navajas automáticas están prohibidas. Mire cómo se abre.",
+    "tl": "Bawal ang switchblade. Tingnan kung paano bumubukas ang kutsilyo."
+   },
+   "tags": [
+    "knife"
+   ]
+  },
+  {
+   "id": "jm-electronics",
+   "level": "ask",
+   "quote": "Electronic items, including cellular telephones, are not accepted unless they are sent in the original manufacturer‘s packaging.",
+   "say": {
+    "en": "Anything electronic must be in the maker's own box. Is it?",
+    "es": "Todo aparato electrónico debe ir en la caja original del fabricante. ¿Lo está?",
+    "tl": "Dapat nasa orihinal na kahon ng gumawa ang anumang electronic. Nasa kahon ba?"
+   },
+   "tags": [
+    "electronic"
+   ],
+   "unless": [
+    "boxed"
+   ]
+  },
+  {
+   "id": "jm-medicine",
+   "level": "need",
+   "quote": "Medications must have the name and formula printed in English on the container and wrapper.",
+   "say": {
+    "en": "Medicine must show its name and formula in English on the bottle and the wrapper.",
+    "es": "La medicina debe mostrar su nombre y fórmula en inglés en el frasco y la envoltura.",
+    "tl": "Dapat nakasulat sa Ingles ang pangalan at formula ng gamot sa bote at balot."
+   },
+   "tags": [
+    "medicine"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "id": "DO",
+ "name": "Dominican Republic",
+ "checked": "2026-12-31",
+ "source": "https://pe.usps.com/text/imm/ce_024.htm",
+ "flag": "Dominican Republic",
+ "maxLb": 44,
+ "contact": null,
+ "notes": [
+  {
+   "quote": "Books addressed to bookshops in care of banking institutions.",
+   "say": {
+    "en": "Books can go to a person. Books sent to a bookshop through a bank can't.",
+    "es": "Los libros pueden ir a una persona. No pueden ir a una librería por medio de un banco.",
+    "tl": "Puwede ang libro sa isang tao. Bawal kung sa tindahan ng libro sa pamamagitan ng bangko."
+   }
+  }
+ ],
+ "rules": [
+  {
+   "id": "do-valuables",
+   "level": "stop",
+   "quote": "Coins; banknotes; currency notes; manufactured and unmanufactured platinum, gold, silver; precious stones; jewels; expensive jewelry; and other valuable articles.",
+   "say": {
+    "en": "Cash, gold, silver and precious stones can't go to this country.",
+    "es": "El efectivo, el oro, la plata y las piedras preciosas no pueden ir a este país.",
+    "tl": "Bawal sa bansang ito ang pera, ginto, pilak at mamahaling bato."
+   },
+   "tags": [
+    "cash",
+    "gold-silver"
+   ]
+  },
+  {
+   "id": "do-blades",
+   "level": "ask",
+   "quote": "Poniards, daggers, stilettos, sticks, or fans with concealed blades or firearms.",
+   "say": {
+    "en": "Daggers and hidden blades are banned. Look at the knife.",
+    "es": "Los puñales y las hojas ocultas están prohibidos. Mire el cuchillo.",
+    "tl": "Bawal ang punyal at nakatagong talim. Tingnan ang kutsilyo."
+   },
+   "tags": [
+    "knife"
+   ]
+  },
+  {
+   "id": "do-gambling",
+   "level": "ask",
+   "quote": "Roulette games and other gambling devices.",
+   "say": {
+    "en": "Gambling devices are banned. Poker chips and casino dice may count, so ask first.",
+    "es": "Los aparatos de apuestas están prohibidos. Las fichas y dados de casino pueden contar; pregunte primero.",
+    "tl": "Bawal ang gamit pansugal. Maaaring kasama ang poker chips at dice ng casino, kaya magtanong muna."
+   },
+   "tags": [
+    "gambling"
+   ]
+  }
+ ]
+}

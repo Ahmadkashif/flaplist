@@ -1,0 +1,193 @@
+{
+ "id": "PH",
+ "name": "Philippines",
+ "checked": "2026-12-31",
+ "source": "https://pe.usps.com/text/imm/ps_006.htm",
+ "flag": "Philippines",
+ "maxLb": 44,
+ "contact": null,
+ "notes": [
+  {
+   "quote": "Commercial invoices that have a dutiable value of 3000 pesos and above are subject to authentication by the Philippine Consulate and to the payment of a fee of U.S. $30.",
+   "say": {
+    "en": "For goods that are sold, not given, an invoice of 3,000 pesos or more must be stamped by the Philippine consulate for $30.",
+    "es": "Si es una venta y no un regalo, una factura de 3,000 pesos o más debe sellarse en el consulado de Filipinas por $30.",
+    "tl": "Kung ibinenta at hindi regalo, ang invoice na 3,000 piso pataas ay kailangang patatakan sa konsulado ng Pilipinas sa halagang $30."
+   }
+  }
+ ],
+ "rules": [
+  {
+   "id": "ph-valuables",
+   "level": "stop",
+   "quote": "Coins; currency notes or securities of any kind payable to bearer; traveler’s checks; platinum, gold, or silver (whether manufactured or not); precious stones; or other valuable articles.",
+   "say": {
+    "en": "Cash, gold, silver and precious stones can't go to this country.",
+    "es": "El efectivo, el oro, la plata y las piedras preciosas no pueden ir a este país.",
+    "tl": "Bawal sa bansang ito ang pera, ginto, pilak at mamahaling bato."
+   },
+   "tags": [
+    "cash",
+    "gold-silver"
+   ]
+  },
+  {
+   "id": "ph-weapons",
+   "level": "stop",
+   "quote": "Firearms and weapons and parts thereof including replicas of weapons; ammunition.",
+   "say": {
+    "en": "Guns, weapons, parts and ammunition can't go to the Philippines.",
+    "es": "Las armas, sus partes y municiones no pueden ir a Filipinas.",
+    "tl": "Bawal sa Pilipinas ang baril, sandata, piyesa at bala."
+   },
+   "tags": [
+    "weapon"
+   ]
+  },
+  {
+   "id": "ph-toy-guns",
+   "level": "ask",
+   "quote": "Firearms and weapons and parts thereof including replicas of weapons; ammunition.",
+   "say": {
+    "en": "Copies of weapons are banned. A toy that looks like a real gun can't go. A bright plastic water gun is for you to judge.",
+    "es": "Las réplicas de armas están prohibidas. Un juguete que parece un arma real no puede ir. Una pistola de agua de colores queda a su criterio.",
+    "tl": "Bawal ang replika ng sandata. Hindi puwede ang laruang mukhang tunay na baril. Kayo ang bahala sa makulay na water gun."
+   },
+   "tags": [
+    "toy-weapon"
+   ]
+  },
+  {
+   "id": "ph-gambling",
+   "level": "ask",
+   "quote": "Gambling devices.",
+   "say": {
+    "en": "Gambling devices are banned. Poker chips and casino dice may count, so ask first.",
+    "es": "Los aparatos de apuestas están prohibidos. Las fichas y dados de casino pueden contar; pregunte primero.",
+    "tl": "Bawal ang gamit pansugal. Maaaring kasama ang poker chips at dice ng casino, kaya magtanong muna."
+   },
+   "tags": [
+    "gambling"
+   ]
+  },
+  {
+   "id": "ph-liquids",
+   "level": "stop",
+   "quote": "Liquids, easily liquefiable items, and glass or similarly fragile articles.",
+   "say": {
+    "en": "Liquids can't go to the Philippines by mail. That covers shampoo, lotion, sauces and cooking oil.",
+    "es": "Los líquidos no pueden ir a Filipinas por correo. Incluye champú, crema, salsas y aceite.",
+    "tl": "Bawal ipadala sa Pilipinas sa koreo ang likido. Kasama ang shampoo, losyon, sawsawan at mantika."
+   },
+   "tags": [
+    "liquid"
+   ]
+  },
+  {
+   "id": "ph-glass",
+   "level": "stop",
+   "quote": "Liquids, easily liquefiable items, and glass or similarly fragile articles.",
+   "say": {
+    "en": "Glass can't go to the Philippines by mail. Use the plastic one.",
+    "es": "El vidrio no puede ir a Filipinas por correo. Use el de plástico.",
+    "tl": "Bawal ipadala sa Pilipinas sa koreo ang babasagin. Piliin ang plastik."
+   },
+   "tags": [
+    "glass"
+   ],
+   "unless": [
+    "liquid"
+   ]
+  },
+  {
+   "id": "ph-melts",
+   "level": "ask",
+   "quote": "Liquids, easily liquefiable items, and glass or similarly fragile articles.",
+   "say": {
+    "en": "Things that melt easily are banned. Chocolate, candles and lipstick may count. Tell the sender the risk.",
+    "es": "Lo que se derrite fácil está prohibido. El chocolate, las velas y el lápiz labial pueden contar. Avise del riesgo.",
+    "tl": "Bawal ang madaling matunaw. Maaaring kasama ang tsokolate, kandila at lipstick. Sabihin ang panganib."
+   },
+   "tags": [
+    "melts"
+   ]
+  },
+  {
+   "id": "ph-fragile",
+   "level": "ask",
+   "quote": "Liquids, easily liquefiable items, and glass or similarly fragile articles.",
+   "say": {
+    "en": "Things that break like glass are banned. Ceramic mugs and plates may count. Tell the sender the risk.",
+    "es": "Lo que se rompe como vidrio está prohibido. Las tazas y platos de cerámica pueden contar. Avise del riesgo.",
+    "tl": "Bawal ang nababasag na parang salamin. Maaaring kasama ang ceramic na tasa at plato. Sabihin ang panganib."
+   },
+   "tags": [
+    "fragile"
+   ]
+  },
+  {
+   "id": "ph-wet-cans",
+   "level": "ask",
+   "quote": "Liquids, easily liquefiable items, and glass or similarly fragile articles.",
+   "say": {
+    "en": "Cans packed in oil, water or syrup hold liquid. The list bans liquids and doesn't mention cans. Ask first, or choose a dry one.",
+    "es": "Las latas con aceite, agua o almíbar llevan líquido. La lista prohíbe líquidos y no habla de latas. Pregunte primero o elija algo seco.",
+    "tl": "May likido ang de-latang may mantika, tubig o syrup. Bawal ang likido at walang sinabi tungkol sa de-lata. Magtanong muna, o pumili ng tuyo."
+   },
+   "goods": [
+    "canned-tuna",
+    "canned-sardines",
+    "canned-salmon",
+    "canned-fruit",
+    "canned-vegetables"
+   ]
+  },
+  {
+   "id": "ph-instant-coffee",
+   "level": "limit",
+   "quote": "Powdered coffee may not exceed two plastic bottles, each containing 500 grams (approximately 17.64 ounces)",
+   "say": {
+    "en": "At most two plastic bottles of instant coffee, 500 g each, for personal use. More needs approval from the Philippine FDA.",
+    "es": "Máximo dos frascos de plástico de café instantáneo, de 500 g cada uno, para uso personal. Más necesita permiso de la FDA de Filipinas.",
+    "tl": "Hanggang dalawang plastik na bote ng instant coffee, 500 g bawat isa, para sa sariling gamit. Kailangan ng pahintulot ng FDA ng Pilipinas kung lampas."
+   },
+   "tags": [
+    "coffee-instant"
+   ],
+   "max": {
+    "pieces": 2,
+    "gramsEach": 500
+   }
+  },
+  {
+   "id": "ph-coffee",
+   "level": "limit",
+   "quote": "coffee beans or ground coffee may not exceed 2 kilograms (approximately 4.4 pounds)",
+   "say": {
+    "en": "At most 2 kg (4.4 lb) of coffee beans or ground coffee, for personal use. More needs approval from the Philippine FDA.",
+    "es": "Máximo 2 kg (4.4 lb) de café en grano o molido, para uso personal. Más necesita permiso de la FDA de Filipinas.",
+    "tl": "Hanggang 2 kg (4.4 lb) ng butil o giniling na kape, para sa sariling gamit. Kailangan ng pahintulot ng FDA ng Pilipinas kung lampas."
+   },
+   "tags": [
+    "coffee-ground"
+   ],
+   "max": {
+    "grams": 2000
+   }
+  },
+  {
+   "id": "ph-plants",
+   "level": "need",
+   "quote": "Plants and similar items require sanitary and phytosanitary import clearances and phytosanitary certificates from the Philippines Bureau of Plant Industry (National Plant Protection Organization).",
+   "say": {
+    "en": "Plants and seeds need clearance and a certificate from the Philippine Bureau of Plant Industry, or they may be destroyed.",
+    "es": "Las plantas y semillas necesitan permiso y certificado de la oficina de plantas de Filipinas, o las pueden destruir.",
+    "tl": "Kailangan ng clearance at sertipiko mula sa Bureau of Plant Industry ang halaman at binhi, o maaaring sirain."
+   },
+   "tags": [
+    "plant",
+    "seeds"
+   ]
+  }
+ ]
+}
