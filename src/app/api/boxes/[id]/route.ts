@@ -1,5 +1,6 @@
 import type { PaperRow, ParcelRow } from "@/product/book";
 import { changeBox, move, where } from "@/product/boxes";
+import { assertCanDelete } from "@/product/finished";
 import { BoxChange } from "@/product/input";
 import { api } from "@/server/api";
 import { deleteFile } from "@/server/files";
@@ -18,13 +19,14 @@ export const PATCH = api(async ({ ws, params, body }) => {
     const was = box, step = move(ws.data, box, status, { on, why, things, by: ws.user.name });
     if (Object.keys(step).length) {
       box = ws.data.update<ParcelRow>("parcel", box.id, step);
-      ws.record(`box.${status}`, where(box), { status: was.status, outcome_note: was.outcome_note }, { status: box.status, outcome_note: box.outcome_note });
+      ws.record(status === "ready" && was.status === "sent" ? "box.unsent" : `box.${status}`, where(box), { status: was.status, outcome_note: was.outcome_note }, { status: box.status, outcome_note: box.outcome_note });
     }
   }
   return { box };
 });
 export const DELETE = api(({ ws, params }) => {
   const box = ws.data.get<ParcelRow>("parcel", params.id, "That box"), papers = ws.data.list<PaperRow>("paper", { where: { parcel_id: box.id } });
+  assertCanDelete(ws, box, `Box ${box.number} was sent.`);
   stopShare(ws, "parcel", box.id);
   ws.data.remove("parcel", box.id);
   for (const p of papers) if (ws.data.find("file", p.file_id)) deleteFile(ws.id, p.file_id);

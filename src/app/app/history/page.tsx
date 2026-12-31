@@ -5,7 +5,7 @@ import { pageWorkspace } from "@/server/page";
 export const metadata: Metadata = { title: "History" };
 
 const said: Record<string, string> = {
-  "box.added": "started a box", "box.changed": "changed a box", "box.open": "opened a box again", "box.ready": "marked a box ready", "box.sent": "marked a box as sent", "box.delivered": "wrote that a box arrived", "box.held": "wrote that customs held a box", "box.returned": "wrote that a box came back", "box.copied": "copied a box", "box.deleted": "deleted a box",
+  "box.added": "started a box", "box.changed": "changed a box", "box.open": "opened a box again", "box.ready": "marked a box ready", "box.sent": "marked a box as sent", "box.unsent": "took back that a box was sent", "box.delivered": "wrote that a box arrived", "box.held": "wrote that customs held a box", "box.returned": "wrote that a box came back", "box.copied": "copied a box", "box.deleted": "deleted a box",
   "line.added": "added things", "line.changed": "corrected a thing", "line.settled": "made a decision", "line.removed": "took something out", "line.restored": "put something back", "line.origin": "filled in where things were made",
   "family.done": "finished the list by phone", "family.added": "added things by phone", "family.changed": "corrected a thing by phone", "family.removed": "took something out by phone", "family.restored": "put something back by phone",
   "paper.made": "made a paper", "paper.deleted": "deleted a paper", "link.made": "made a link", "link.renewed": "replaced a link", "link.stopped": "switched off a link", "file.deleted": "deleted a file",
