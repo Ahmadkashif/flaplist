@@ -86,7 +86,7 @@ export const goods: Good[] = [
   g("corned-beef", "Canned corned beef", "carne de res enlatada", "corned beef", "corned beef|carne de res enlatada|karne norte|libbys", "160250", 340, [], ["food", "meat"]),
   g("sausage", "Canned {meat} sausages", "salchichas", "longganisa", "sausage|sausages|vienna sausage|hot dog|hot dogs|salchicha|salchichas|chorizo|longganisa", "160100", 250, ["meat"], ["food", "meat"]),
   g("jerky", "Dried {meat} jerky, packaged", "carne seca", "tapa", "jerky|beef jerky|carne seca|cecina|machaca|tapa|slim jim", [["pork", "021019"], ["poultry", "021099"], ["*", "021020"]], 90, ["meat"], ["food", "meat"]),
-  g("canned-soup", "Canned soup", "sopa enlatada", "sopas na de lata", "soup|canned soup|sopa|sopa enlatada|campbells|sopas", "210410", 300, [], ["food", "liquid"]),
+  g("canned-soup", "Canned soup", "sopa enlatada", "sopas na de lata", "soup|canned soup|broth|sopa|sopa enlatada|caldo|campbells|sopas", "210410", 300, [], ["food", "liquid"]),
   g("canned-vegetables", "Canned vegetables, corn or beans", "verduras enlatadas", "de-latang gulay", "canned vegetables|canned corn|canned beans|baked beans|verduras enlatadas|frijoles enlatados|elote enlatado|pork and beans", "200599", 420, [], F),
   g("canned-fruit", "Canned mixed fruit in syrup", "fruta enlatada", "fruit cocktail", "fruit cocktail|canned fruit|canned peaches|fruta enlatada|coctel de frutas|del monte", "200897", 450, [], F),
   g("dried-beans", "Dried kidney beans", "frijoles secos", "tuyong beans", "beans|dried beans|frijoles|habichuelas|frijol|munggo|lentils|lentejas", "071333", 900, [], ["food"]),

@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { asks } from "@/engine/asks";
 import { goods } from "@/engine/goods";
-import { codeOf, describe, hear, match, missing, near, split } from "@/engine/list";
+import { codeOf, describe, goodOf, hear, match, missing, near, split } from "@/engine/list";
 
 test("reads the same thing in three languages", () => {
   const got = ["3 men's cotton t-shirts", "3 camisetas de algodón para hombre", "3 kamiseta na koton panlalaki"].map((t) => hear(t)[0]);
@@ -37,3 +37,11 @@ test("every good gets a six-digit code and a plain description for every answer"
     for (const a of all) { expect([g.id, a, missing(g, a)]).toEqual([g.id, a, []]); expect([g.id, a, /^\d{6}$/.test(codeOf(g, a) ?? "")]).toEqual([g.id, a, true]); expect(describe(g, a)).toMatch(/^[A-Z0-9][^{}]+$/); }
   }
 });
+
+// Food in a can, dried, or made into something else, is not fresh food.
+test.each(["canned beef", "1 canned beef", "tinned beef", "beef in a can", "canned chicken", "canned ham", "canned tomatoes", "canned mango", "carne en lata", "2 latas de pollo", "pollo enlatado", "de-latang karne", "dried beef", "freeze dried strawberries", "tomato sauce", "tomato paste", "powdered cheese", "queso en polvo", "fruit snacks"])("does not take %s for fresh food", (said) => {
+  const [h] = hear(said);
+  expect(goodOf(h.good)?.tags ?? []).not.toContain("perishable");
+});
+test.each([["beef", "fresh-meat"], ["frozen chicken", "fresh-meat"], ["smoked ham", "fresh-meat"], ["tomatoes", "fresh-vegetables"], ["cheese", "cheese"], ["live bird", "live-animal"]])("still takes %s for %s", (said, id) => expect(hear(said)[0].good).toBe(id));
+test.each([["canned corned beef", "corned-beef"], ["canned tuna", "canned-tuna"], ["canned peaches", "canned-fruit"], ["dried mango", "dried-fruit"], ["beef jerky", "jerky"], ["beef broth", "canned-soup"], ["caldo de pollo", "canned-soup"]])("still knows %s", (said, id) => expect(hear(said)[0].good).toBe(id));

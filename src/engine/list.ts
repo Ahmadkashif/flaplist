@@ -43,6 +43,9 @@ const links = new Set("of for with in de del para con ng na sa without sin from 
 /** Words that describe but never change what the thing is. */
 const fluff = new Set("red blue green black white pink yellow brown gray grey purple orange gold silver rojo roja azul verde negro negra blanco blanca rosa amarillo cafe gris morado pula puti itim asul berde dilaw new used old nuevo nueva usado usada bago luma gamit brand cheap nice good big small large medium little mini xl xs s m l grande chico chica pequeno pequena mediano maliit malaki long short largo corto sleeve sleeves manga mangas kids kid adult adults children niño para retail family assorted different various surtido plain regular size dozen pack plastic ball point".split(" "));
 
+/** Words that say a food is canned, dried or made into something else. */
+const kept = new Set("can canned tin tinned lata latang enlatado enlatada jarred pickled dried dry dehydrated freeze seco seca deshidratado deshidratada tuyo tuyong pinatuyong powder powdered polvo pulbos sauce paste snack".split(" "));
+
 /** Which of our goods a phrase means. The longest run of words wins. When two are as long, English puts the main thing last ("laptop bag"), unless a linking word says otherwise ("funda de laptop"). */
 export function match(text: string): Match {
   let guessed = false;
@@ -70,6 +73,9 @@ export function match(text: string): Match {
   const linked = (a: number, b: number) => words.slice(Math.min(a, b), Math.max(a, b)).some((w) => links.has(w));
   real.sort((a, b) => Math.floor(b.size) - Math.floor(a.size) || (linked(a.at, b.at) ? a.at - b.at : b.at - a.at) || b.size - a.size);
   if (real.length) {
+    // Beef in a can isn't fresh beef, so we ask what it is instead of refusing it.
+    const tags = goodOf(real[0].p.id)?.tags ?? [];
+    if (tags.includes("food") && tags.includes("perishable") && words.some((w) => kept.has(w))) return { id: null, vague: null, others: [], sure: false };
     const top = real[0], used = new Set(real.filter((h) => h.p.id === top.p.id).flatMap((h) => Array.from({ length: h.end - h.at }, (_, k) => h.at + k)));
     const over = words.filter((w, i) => !used.has(i) && !small.has(w) && !links.has(w) && !fluff.has(w) && !asked(top.p.id).has(w) && !/^[\d.$%]+$/.test(w));
     // "Laptop bag" and "toy box" may be the bag and the box, not what goes in them.
