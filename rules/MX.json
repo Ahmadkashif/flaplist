@@ -1,0 +1,202 @@
+{
+ "id": "MX",
+ "name": "Mexico",
+ "checked": "2026-12-31",
+ "source": "https://pe.usps.com/text/imm/mo_011.htm",
+ "flag": "Mexico",
+ "maxLb": 70,
+ "contact": null,
+ "values": [
+  {
+   "over": 1000,
+   "level": "need",
+   "quote": "An import permit or license is required for merchandise exceeding U.S. $1,000.",
+   "say": {
+    "en": "The box is worth more than $1,000, so the receiver needs an import permit.",
+    "es": "La caja vale más de $1,000, así que quien la recibe necesita un permiso de importación.",
+    "tl": "Mahigit $1,000 ang halaga ng kahon, kaya kailangan ng tatanggap ng import permit."
+   }
+  },
+  {
+   "over": 50,
+   "level": "note",
+   "quote": "As of March 1, 2019, import taxes (determined by the customs authority of Mexico) apply to goods with a declared value exceeding U.S. $50, and Correos de México requests that a commercial invoice accompany such goods.",
+   "say": {
+    "en": "Worth more than $50: the family in Mexico will be asked for import tax. Put an invoice with the box.",
+    "es": "Vale más de $50: a la familia en México le cobrarán impuesto. Ponga una factura con la caja.",
+    "tl": "Mahigit $50 ang halaga: sisingilin ng buwis ang pamilya sa Mexico. Maglakip ng invoice sa kahon."
+   }
+  }
+ ],
+ "notes": [],
+ "rules": [
+  {
+   "id": "mx-valuables",
+   "level": "stop",
+   "quote": "Coins; banknotes; currency notes (paper money); securities or checks of any kind payable to bearer; traveler’s checks; platinum, gold, or silver, manufactured or not; precious stones; jewelry; and other valuable articles.",
+   "say": {
+    "en": "Cash, gold, silver and precious stones can't go to this country.",
+    "es": "El efectivo, el oro, la plata y las piedras preciosas no pueden ir a este país.",
+    "tl": "Bawal sa bansang ito ang pera, ginto, pilak at mamahaling bato."
+   },
+   "tags": [
+    "cash",
+    "gold-silver"
+   ]
+  },
+  {
+   "id": "mx-costume",
+   "level": "ask",
+   "quote": "Inexpensive jewelry is accepted to countries that prohibit jewelry, but only at the sender’s risk.",
+   "say": {
+    "en": "Costume jewelry is accepted, but this country's list bans jewelry, so it goes at the sender's risk. Tell the sender.",
+    "es": "La bisutería se acepta, pero la lista de este país prohíbe joyas, así que va por cuenta y riesgo de quien manda. Avísele.",
+    "tl": "Tinatanggap ang fancy na alahas, pero bawal ang alahas sa listahan ng bansang ito, kaya panganib ng nagpadala. Sabihin sa kanya."
+   },
+   "tags": [
+    "jewelry"
+   ],
+   "unless": [
+    "gold-silver"
+   ],
+   "source": "https://pe.usps.com/text/imm/immc1_013.htm"
+  },
+  {
+   "id": "mx-ammo",
+   "level": "stop",
+   "quote": "Ammunition, firing caps, and loaded metal cartridges for portable firearms.",
+   "say": {
+    "en": "Ammunition, tear gas and pepper spray can't go to Mexico, and guns are refused.",
+    "es": "Las municiones, el gas lacrimógeno y el gas pimienta no pueden ir a México, y las armas se rechazan.",
+    "tl": "Bawal sa Mexico ang bala, tear gas at pepper spray, at tinatanggihan ang baril."
+   },
+   "tags": [
+    "weapon"
+   ],
+   "unless": [
+    "knife"
+   ]
+  },
+  {
+   "id": "mx-pork",
+   "level": "stop",
+   "quote": "Meat and products derived from pork.",
+   "say": {
+    "en": "Meat and anything made from pork can't go to Mexico.",
+    "es": "La carne y todo lo hecho con cerdo no puede ir a México.",
+    "tl": "Bawal sa Mexico ang karne at anumang gawa sa baboy."
+   },
+   "tags": [
+    "pork",
+    "meat"
+   ]
+  },
+  {
+   "id": "mx-pills",
+   "level": "stop",
+   "quote": "Pharmaceutical products, including pills, troches, tablets, granules, capsules, and lozenges.",
+   "say": {
+    "en": "Medicine can't go to Mexico by mail. Pills, capsules and tablets are all named.",
+    "es": "Las medicinas no pueden ir a México por correo. La lista nombra pastillas, cápsulas y tabletas.",
+    "tl": "Bawal ipadala sa Mexico sa koreo ang gamot. Nabanggit ang pildoras, kapsula at tableta."
+   },
+   "tags": [
+    "medicine"
+   ]
+  },
+  {
+   "id": "mx-supplements",
+   "level": "need",
+   "quote": "Importers of food supplements must obtain a license in the form of a health certificate issued by the government of Mexico.",
+   "say": {
+    "en": "The person receiving vitamins needs a health certificate from Mexico's government first. Tablets may also be stopped as medicine.",
+    "es": "Quien recibe vitaminas necesita antes un certificado sanitario del gobierno de México. Las tabletas también pueden detenerse como medicina.",
+    "tl": "Kailangan muna ng tatanggap ng bitamina ng health certificate mula sa gobyerno ng Mexico. Maaari ding pigilan ang tableta bilang gamot."
+   },
+   "tags": [
+    "supplement"
+   ],
+   "unless": [
+    "whey"
+   ]
+  },
+  {
+   "id": "mx-whey",
+   "level": "stop",
+   "quote": "Whey and serum proteins of animal origin.",
+   "say": {
+    "en": "Whey protein can't go to Mexico.",
+    "es": "La proteína de suero de leche no puede ir a México.",
+    "tl": "Bawal sa Mexico ang whey protein."
+   },
+   "tags": [
+    "whey"
+   ]
+  },
+  {
+   "id": "mx-formula",
+   "level": "ask",
+   "quote": "Whey and serum proteins of animal origin.",
+   "say": {
+    "en": "Most baby formula contains whey, which is banned. Read the label.",
+    "es": "Casi toda la fórmula para bebé lleva suero de leche, que está prohibido. Lea la etiqueta.",
+    "tl": "Karamihan ng gatas ng sanggol ay may whey, na bawal. Basahin ang etiketa."
+   },
+   "goods": [
+    "infant-formula"
+   ]
+  },
+  {
+   "id": "mx-powder",
+   "level": "ask",
+   "quote": "Powder of all kinds.",
+   "say": {
+    "en": "The list bans powder of all kinds. It does not say if packaged food or soap powder counts. Ask the post office, or leave it out.",
+    "es": "La lista prohíbe polvos de todo tipo. No dice si cuenta la comida o el jabón en polvo. Pregunte en el correo o no lo mande.",
+    "tl": "Bawal ang lahat ng uri ng pulbos. Hindi sinabi kung kasama ang pagkain o sabong pulbos. Magtanong sa post office, o huwag isama."
+   },
+   "tags": [
+    "powder"
+   ]
+  },
+  {
+   "id": "mx-chocolate",
+   "level": "need",
+   "quote": "Chocolate and products made of chocolate require prior authorization from the Mexican Secretary of Commerce.",
+   "say": {
+    "en": "Chocolate needs permission from Mexico's Secretary of Commerce before it is sent.",
+    "es": "El chocolate necesita autorización previa de la Secretaría de Economía de México.",
+    "tl": "Kailangan ng pahintulot ng Secretary of Commerce ng Mexico bago ipadala ang tsokolate."
+   },
+   "tags": [
+    "chocolate"
+   ]
+  },
+  {
+   "id": "mx-cosmetics",
+   "level": "need",
+   "quote": "Medicinal products, beauty products, cosmetics, and toilet articles are admitted only by prior approval of the Department of Public Health in Mexico.",
+   "say": {
+    "en": "Soap, shampoo, makeup and toiletries need approval from Mexico's health department first.",
+    "es": "El jabón, champú, maquillaje y artículos de tocador necesitan aprobación previa de la autoridad de salud de México.",
+    "tl": "Kailangan muna ng pahintulot ng kagawaran ng kalusugan ng Mexico para sa sabon, shampoo at makeup."
+   },
+   "tags": [
+    "cosmetic"
+   ]
+  },
+  {
+   "id": "mx-vape",
+   "level": "stop",
+   "quote": "Electronic cigarettes.",
+   "say": {
+    "en": "Vapes can't go to Mexico.",
+    "es": "Los vapeadores no pueden ir a México.",
+    "tl": "Bawal sa Mexico ang vape."
+   },
+   "tags": [
+    "vape"
+   ]
+  }
+ ]
+}
