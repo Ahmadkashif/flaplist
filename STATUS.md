@@ -3,7 +3,7 @@
 Flaplist, first version. Checked December 31, 2026. Port 5236.
 
 ## Tests
-- Unit and API: 91 passed, 15 files.
+- Unit and API: 141 passed, 20 files.
 - Browser: 18 passed, 9 journeys on laptop and phone.
 - `npm audit`: 0 known problems.
 

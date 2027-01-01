@@ -9,11 +9,11 @@ export type Person = { last: string; first: string; business: string; phone: str
 export const nobody: Person = { last: "", first: "", business: "", phone: "", email: "", address1: "", address2: "", city: "", state: "", postal: "" };
 export type Status = "open" | "ready" | "sent" | "delivered" | "held" | "returned";
 export type ParcelRow = {
-  id: string; created_at: string; updated_at: string; number: number; country: CountryId; service: "priority" | "packet"; kind: "gift" | "sale"; lang: Lang; sender: string; receiver: string; family: string;
+  id: string; workspace_id: string; created_at: string; updated_at: string; number: number; country: CountryId; service: "priority" | "packet"; kind: "gift" | "sale"; lang: Lang; sender: string; receiver: string; family: string;
   lines: string; removed: string; box_grams: number | null; size: string; if_undelivered: "return" | "abandon"; note: string; listed_at: string | null;
   status: Status; ready_by: string; ready_at: string | null; sent_on: string | null; outcome_on: string | null; outcome_note: string; copied_from: number | null; finished_at: string | null;
 };
-export type TroubleRow = { id: string; created_at: string; parcel_id: string; parcel_number: number; country: CountryId; good: string; name: string; how: "held" | "returned"; why: string };
+export type TroubleRow = { id: string; created_at: string; parcel_id: string; parcel_number: number; country: CountryId; good: string; name: string; how: "held" | "returned"; why: string; /** The day it happened. */ happened_on: string };
 export type PaperRow = { id: string; created_at: string; parcel_id: string; file_id: string; number: number; kind: "counter" | "family" | "invoice"; by_name: string };
 
 export const statusName: Record<Status, string> = { open: "Being listed", ready: "Ready to go", sent: "Sent", delivered: "Delivered", held: "Held by customs", returned: "Sent back" };
