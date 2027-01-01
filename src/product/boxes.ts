@@ -35,7 +35,8 @@ export function move(data: Scoped, row: ParcelRow, to: Status, x: { on?: string;
   if (to === "open") return { status: to, ready_by: "", ready_at: null };
   if (to === "ready") return { status: to, sent_on: null, outcome_on: null, outcome_note: "" };
   if (to === "sent") return { status: to, sent_on: row.sent_on ?? day, outcome_on: null, outcome_note: "" };
-  if (row.sent_on && day < row.sent_on) throw new Oops(400, `Box ${row.number} was sent on ${row.sent_on}. Give a later day.`);
+  // Today is always taken: after a move to a zone further west, the day it was sent can still be to come.
+  if (row.sent_on && day < row.sent_on && day !== x.today) throw new Oops(400, `Box ${row.number} was sent on ${row.sent_on}. Give a later day.`);
   if (to === "delivered") return { status: to, outcome_on: day, outcome_note: x.why ?? "" };
   if (!x.why) throw new Oops(400, "Write what customs said, so the next box can be warned.");
   for (const l of linesOf(row).filter((l) => x.things?.includes(l.id)))
