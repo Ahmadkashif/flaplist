@@ -11,11 +11,12 @@ import { Origins } from "@/product/origins";
 import { paperName } from "@/product/papers";
 import { pageWorkspace } from "@/server/page";
 import { getShare } from "@/server/share";
+import { dayOf, today } from "@/server/zone";
 
 export const metadata: Metadata = { title: "Box" };
 export default async function Page({ params }: PageProps<"/app/b/[id]">) {
   const ws = await pageWorkspace(), row = ws.data.get<ParcelRow>("parcel", (await params).id, "That box"), o = openParcel(ws.data, row);
-  const s = standing(o), r = o.result, shut = closed(row), lines = lineViews(o), papers = ws.data.list<PaperRow>("paper", { where: { parcel_id: row.id }, desc: true }), gone = removedOf(row), today = new Date().toISOString().slice(0, 10);
+  const s = standing(o), r = o.result, shut = closed(row), lines = lineViews(o), papers = ws.data.list<PaperRow>("paper", { where: { parcel_id: row.id }, desc: true }), gone = removedOf(row), now = today(ws);
   const noOrigin = lines.filter((l) => l.gaps.includes("origin")).length, path = `/api/boxes/${row.id}`, canReady = row.status === "open" && r.ready && !o.missing.length;
   const left = [r.stops > 0 && `${r.stops} can't go. Take ${r.stops === 1 ? "it" : "them"} out, or say why the rule doesn't fit.`, r.open > 0 && `${r.open} still to answer.`, o.missing.length > 0 && `Add ${o.missing.join(", ")}.`].filter(Boolean) as string[];
   return (
@@ -37,17 +38,17 @@ export default async function Page({ params }: PageProps<"/app/b/[id]">) {
             {row.status === "open" && lines.length > 0 && left.length > 0 && <ul className="left">{left.map((t) => <li key={t}>{t}</li>)}</ul>}
             {canReady && <p>Read the list back to the sender first. Your name goes on the sheet.</p>}
             {row.status === "open" && lines.length > 0 && <Act path={path} method="PATCH" body={{ status: "ready" }} primary={canReady}>Mark ready</Act>}
-            {row.status === "ready" && <><p>Checked by {row.ready_by} on {row.ready_at?.slice(0, 10)}. Any change opens it again.</p><Act path={path} method="PATCH" body={{ status: "sent" }} primary>Mark as sent</Act></>}
+            {row.status === "ready" && <><p>Checked by {row.ready_by} on {row.ready_at && dayOf(ws, row.ready_at)}. Any change opens it again.</p><Act path={path} method="PATCH" body={{ status: "sent" }} primary>Mark as sent</Act></>}
             {["delivered", "held", "returned"].includes(row.status) && <p>{row.outcome_on}{row.outcome_note && `. ${row.outcome_note}`}</p>}
             {shut && <Act path={`${path}/copy`} to="box">Copy for a new box</Act>}
           </section>
           {r.box.length > 0 && <section><h2>The whole box</h2>{r.box.map((b) => <div key={b.id} className={`flag ${b.level}`}><p>{b.say.en}{row.lang !== "en" && <small lang={row.lang === "tl" ? "fil" : row.lang}>{b.say[row.lang]}</small>}</p>{b.quote && <details><summary>The official words</summary><blockquote>{b.quote}</blockquote>{b.source && <a href={b.source} target="_blank" rel="noreferrer">Read the source</a>}</details>}</div>)}</section>}
-          {row.status === "sent" || shut ? <details className="more" open={row.status === "sent"}><summary>{row.status === "sent" ? "What happened to it?" : "Correct what happened"}</summary><Outcome id={row.id} today={today} lines={lines.map((l) => ({ id: l.id, name: l.description }))} /></details> : null}
+          {row.status === "sent" || shut ? <details className="more" open={row.status === "sent"}><summary>{row.status === "sent" ? "What happened to it?" : "Correct what happened"}</summary><Outcome id={row.id} today={now} lines={lines.map((l) => ({ id: l.id, name: l.description }))} /></details> : null}
           <section><h2>Print</h2><div className="papers"><Paper id={row.id} kind="counter" disabled={row.status === "open"}>Counter sheet</Paper><Paper id={row.id} kind="family" disabled={!lines.length}>List to sign</Paper><Paper id={row.id} kind="invoice" disabled={row.status === "open"}>Courier invoice</Paper>{row.status !== "open" && <a href={`${path}/csv`} download>File for shipping software</a>}</div>
             {row.status === "open" && <p className="quiet">The sheet and invoice open up when the box is ready.</p>}
-            {papers.length > 0 && <ul className="plainlist">{papers.map((p) => <li key={p.id}><a href={`/api/files/${p.file_id}`}>{paperName[p.kind]}</a> <small>{p.created_at.slice(0, 10)}, {p.by_name}</small></li>)}</ul>}
+            {papers.length > 0 && <ul className="plainlist">{papers.map((p) => <li key={p.id}><a href={`/api/files/${p.file_id}`}>{paperName[p.kind]}</a> <small>{dayOf(ws, p.created_at)}, {p.by_name}</small></li>)}</ul>}
           </section>
-          {!shut && <section><h2>The family&apos;s phone</h2><p>They list the box in {row.lang === "es" ? "Spanish" : row.lang === "tl" ? "Tagalog" : "English"}. They see only this list, no names or addresses.</p>{row.listed_at && <p><b>They finished on {row.listed_at.slice(0, 10)}.</b></p>}<ShareLink kind="parcel" id={row.id} link={getShare(ws, "parcel", row.id)} /></section>}
+          {!shut && <section><h2>The family&apos;s phone</h2><p>They list the box in {row.lang === "es" ? "Spanish" : row.lang === "tl" ? "Tagalog" : "English"}. They see only this list, no names or addresses.</p>{row.listed_at && <p><b>They finished on {dayOf(ws, row.listed_at)}.</b></p>}<ShareLink kind="parcel" id={row.id} link={getShare(ws, "parcel", row.id)} /></section>}
         </aside>
       </div>
       {!shut && <section className="under"><details className="more" open={o.missing.length > 0}><summary>Names and addresses</summary><PeopleForm id={row.id} sender={o.sender} receiver={o.receiver} /></details>

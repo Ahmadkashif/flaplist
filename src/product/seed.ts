@@ -2,6 +2,7 @@ import type { CountryId } from "../engine/rules.ts";
 import type { Answers, Lang } from "../engine/types.ts";
 import { db } from "../server/db.ts";
 import type { Scoped } from "../server/scoped.ts";
+import { dayOf, today } from "../server/zone.ts";
 import { type Line, linesOf, openParcel, type ParcelRow, type Person, type Status } from "./book.ts";
 import { addBox, move, where } from "./boxes.ts";
 import { newLines } from "./lines.ts";
@@ -37,8 +38,8 @@ const stories: Story[] = [
 /** Fills a sample workspace. Used by "try it with sample data" and by `npm run seed`. Every name and thing is made up. */
 export async function seedSample({ id, data }: { id: string; data: Scoped }) {
   const now = Date.now(), who = "Sample Owner", iso = (daysAgo: number) => new Date(now - daysAgo * 86400_000).toISOString();
-  // Counted as added last month, so the sample leaves the visitor room to add boxes of their own.
-  const d = new Date(), before = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1) - 60_000).toISOString(), store = "Sample Pack & Ship";
+  // Counted as added last month, in every time zone, so the sample leaves the visitor room to add boxes of their own.
+  const before = new Date(Date.parse(`${today({ id }).slice(0, 7)}-01T00:00:00Z`) - 15 * 3600_000).toISOString(), store = "Sample Pack & Ship";
   const events: [string, string, string][] = [], again = (r: ParcelRow) => data.get<ParcelRow>("parcel", r.id);
   for (const s of stories) {
     const lines = newLines(s.text).map((l, i) => {
@@ -50,7 +51,7 @@ export async function seedSample({ id, data }: { id: string; data: Scoped }) {
     let box = addBox({ id, data }, { country: s.country, lang: s.lang, kind: s.kind ?? "gift", service: s.service ?? "priority", sender: s.sender, receiver: s.receiver },
       { lines: JSON.stringify(lines), box_grams: s.box ?? null, size: s.size ?? "", note: s.note ?? "", listed_at: s.listed ? iso(s.days / 2) : null, created_at: iso(s.days) < before ? iso(s.days) : before });
     events.push([iso(s.days), "box.added", where(box)]);
-    const step = (to: Status, at: string, more: { why?: string; things?: string[] } = {}) => { box = data.update<ParcelRow>("parcel", box.id, move(data, again(box), to, { by: who, at, ...more })); events.push([at, `box.${to}`, where(box)]); };
+    const step = (to: Status, at: string, more: { why?: string; things?: string[] } = {}) => { box = data.update<ParcelRow>("parcel", box.id, move(data, again(box), to, { by: who, at, today: dayOf({ id }, at), ...more })); events.push([at, `box.${to}`, where(box)]); };
     if (s.to) step("ready", iso(s.days - 0.02));
     for (const kind of s.papers ?? []) { await makePaper({ id, name: store, userId: null, data, sample: true }, openParcel(data, again(box)), kind, who, new Date(now - (s.days - 0.03) * 86400_000)); events.push([iso(s.days - 0.03), "paper.made", `${paperName[kind]}, ${where(box)}`]); }
     if (s.to && s.to !== "ready") step("sent", iso(s.days - 0.05));

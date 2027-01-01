@@ -5,6 +5,7 @@ import { goodOf, match } from "../engine/list.ts";
 import type { Lang } from "../engine/types.ts";
 import { showMoney, showWeight } from "../engine/weight.ts";
 import { codeText } from "../server/reference.ts";
+import { dayOf } from "../server/zone.ts";
 import type { Line, OpenParcel, ParcelRow } from "./book.ts";
 
 /** What a screen needs about a line, as plain data. The rules and the list of goods stay on the server. */
@@ -29,9 +30,9 @@ export function lineViews(o: OpenParcel): LineView[] {
       asks: r.gaps.filter((x): x is keyof typeof asks => x in asks).map((x) => askView(x, lang)),
       answered: (g?.ask ?? []).filter((q) => l.answers[q]).map((q) => askView(q, lang)), given: l.answers as Record<string, string>, gaps: r.gaps,
       guesses: (m?.others ?? []).map((id) => ({ id, name: goodOf(id)!.name.en, own: goodOf(id)!.name[lang] })),
-      flags: r.flags.map((f) => ({ rule: f.rule, level: f.level, en: f.say.en, own: f.say[lang], quote: f.quote, source: f.source, checked: f.checked, ...(f.settled ? { settled: { how: f.settled.how, why: f.settled.why, by: f.settled.by, on: f.settled.at.slice(0, 10) } } : {}) })),
+      flags: r.flags.map((f) => ({ rule: f.rule, level: f.level, en: f.say.en, own: f.say[lang], quote: f.quote, source: f.source, checked: f.checked, ...(f.settled ? { settled: { how: f.settled.how, why: f.settled.why, by: f.settled.by, on: dayOf({ id: o.row.workspace_id }, f.settled.at) } } : {}) })),
       answer: r.answer, done: r.gaps.length === 0 && r.flags.every((f) => f.settled),
-      trouble: (o.trouble[l.id] ?? []).slice(0, 3).map((t) => ({ box: t.parcel_number, how: t.how, why: t.why, on: t.created_at.slice(0, 10) })),
+      trouble: (o.trouble[l.id] ?? []).slice(0, 3).map((t) => ({ box: t.parcel_number, how: t.how, why: t.why, on: t.happened_on })),
     };
   });
 }

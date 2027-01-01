@@ -16,9 +16,10 @@ export const reopen = (r: ParcelRow): Partial<ParcelRow> => (r.status === "ready
 
 const order: Record<Status, Status[]> = { open: ["ready"], ready: ["open", "sent"], sent: ["ready", "delivered", "held", "returned"], delivered: ["sent", "held", "returned"], held: ["sent", "delivered", "returned"], returned: ["sent", "held", "delivered"] };
 
-/** Moves a box along: ready, sent, and what happened to it. Says why when it can't. */
-export function move(data: Scoped, row: ParcelRow, to: Status, x: { on?: string; why?: string; things?: string[]; by: string; at?: string }): Partial<ParcelRow> {
-  const at = x.at ?? new Date().toISOString(), day = x.on ?? at.slice(0, 10);
+/** Moves a box along: ready, sent, and what happened to it. Says why when it can't. `today` is the workspace's day. */
+export function move(data: Scoped, row: ParcelRow, to: Status, x: { on?: string; why?: string; things?: string[]; by: string; today: string; at?: string }): Partial<ParcelRow> {
+  const at = x.at ?? new Date().toISOString(), day = x.on ?? x.today;
+  if (day > x.today) throw new Oops(400, "That day has not come yet.");
   if (to === row.status && !["held", "returned"].includes(to)) return {};
   if (to !== row.status && !order[row.status].includes(to)) throw new Oops(409, to === "ready" ? "This box is already past that step." : row.status === "open" ? "Mark the box ready first." : "Mark the box as sent first.", "order");
   if (to === "ready" && row.status === "open") {
@@ -38,7 +39,7 @@ export function move(data: Scoped, row: ParcelRow, to: Status, x: { on?: string;
   if (to === "delivered") return { status: to, outcome_on: day, outcome_note: x.why ?? "" };
   if (!x.why) throw new Oops(400, "Write what customs said, so the next box can be warned.");
   for (const l of linesOf(row).filter((l) => x.things?.includes(l.id)))
-    data.insert("trouble", { parcel_id: row.id, parcel_number: row.number, country: row.country, good: thing(l), name: goodOf(l.good)?.name.en ?? (l.text || l.said), how: to, why: x.why, created_at: at });
+    data.insert("trouble", { parcel_id: row.id, parcel_number: row.number, country: row.country, good: thing(l), name: goodOf(l.good)?.name.en ?? (l.text || l.said), how: to, why: x.why, created_at: at, happened_on: day });
   return { status: to, outcome_on: day, outcome_note: x.why };
 }
 
