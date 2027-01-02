@@ -25,6 +25,8 @@ Flaplist, first version. Checked December 31, 2026. Port 5236.
 
 The 40 boxes and the program have the same author. They show that the program follows the lists as we read them, not that we read them right.
 
+On January 2, 2027 we opened the twelve postal pages behind `rules/` again. All 76 sentences we quote are on them. We could not open the export rule behind the $2,500 line (15 CFR 30.37) with our tools, so check that one by hand.
+
 ## Check before launch
 - **Spanish and Tagalog.** We wrote them. A native speaker must read `rules/`, `src/engine/goods.ts` and the family's page.
 - **The rules in force.** Compare `rules/*.json` with the postal service's pages on the day of launch, and after each change it announces.
@@ -47,7 +49,7 @@ The 40 boxes and the program have the same author. They show that the program fo
 Web address, mail server, contact address, Stripe keys and two prices ($49 and $99 a month), a lawyer's review, a trademark search for the name, and the three checks above.
 
 ## Sample workspace
-Every screen has something in it, and the store, senders and receivers are made up. `tests/api/sample.test.ts` checks this.
+Every screen has something in it, and the store, senders and receivers are made up. `tests/api/sample.test.ts` checks this. `tests/api/sample-days.test.ts` opens it on five days and checks that finished work falls in shop hours on days the post is open, that a packed box weighs 400 g to 1 kg more than its contents, and that no phone number can be a real one.
 
 ## Speed
 Lighthouse on the production build, on one computer busy with other work. Desktop: 99 or 100 for performance on five pages. Phone setting, one run each: home 94, how it works 98, countries 92, pricing 97, method 84. The method page sends the least of the five, so its score most likely shows how busy the computer was. Accessibility, best practices and search are 100 on each page.

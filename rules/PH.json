@@ -10,9 +10,9 @@
   {
    "quote": "Commercial invoices that have a dutiable value of 3000 pesos and above are subject to authentication by the Philippine Consulate and to the payment of a fee of U.S. $30.",
    "say": {
-    "en": "For goods that are sold, not given, an invoice of 3,000 pesos or more must be stamped by the Philippine consulate for $30.",
-    "es": "Si es una venta y no un regalo, una factura de 3,000 pesos o más debe sellarse en el consulado de Filipinas por $30.",
-    "tl": "Kung ibinenta at hindi regalo, ang invoice na 3,000 piso pataas ay kailangang patatakan sa konsulado ng Pilipinas sa halagang $30."
+    "en": "The postal list says a commercial invoice of 3,000 pesos or more must be authenticated by the Philippine consulate, for a $30 fee.",
+    "es": "La lista del correo dice que una factura comercial de 3,000 pesos o más debe autenticarse en el consulado de Filipinas, por $30.",
+    "tl": "Ayon sa listahan ng koreo, ang commercial invoice na 3,000 piso pataas ay kailangang patotohanan ng konsulado ng Pilipinas, sa halagang $30."
    }
   }
  ],
@@ -145,7 +145,7 @@
   {
    "id": "ph-instant-coffee",
    "level": "limit",
-   "quote": "Powdered coffee may not exceed two plastic bottles, each containing 500 grams (approximately 17.64 ounces)",
+   "quote": "Powdered coffee may not exceed two plastic bottles, each containing 500 grams (approximately 17.64 ounces), and coffee beans or ground coffee may not exceed 2 kilograms (approximately 4.4 pounds). Approval from the Food and Drug Administration (FDA) – Philippines is required for items that exceed these limits.",
    "say": {
     "en": "At most two plastic bottles of instant coffee, 500 g each, for personal use. More needs approval from the Philippine FDA.",
     "es": "Máximo dos frascos de plástico de café instantáneo, de 500 g cada uno, para uso personal. Más necesita permiso de la FDA de Filipinas.",
@@ -162,7 +162,7 @@
   {
    "id": "ph-coffee",
    "level": "limit",
-   "quote": "coffee beans or ground coffee may not exceed 2 kilograms (approximately 4.4 pounds)",
+   "quote": "Powdered coffee may not exceed two plastic bottles, each containing 500 grams (approximately 17.64 ounces), and coffee beans or ground coffee may not exceed 2 kilograms (approximately 4.4 pounds). Approval from the Food and Drug Administration (FDA) – Philippines is required for items that exceed these limits.",
    "say": {
     "en": "At most 2 kg (4.4 lb) of coffee beans or ground coffee, for personal use. More needs approval from the Philippine FDA.",
     "es": "Máximo 2 kg (4.4 lb) de café en grano o molido, para uso personal. Más necesita permiso de la FDA de Filipinas.",
